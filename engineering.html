@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工程与 AI 协作 · 杭子钰作品集</title>
+  <meta name="description" content="杭子钰作品集 · 工程与 AI 协作：代码评审、可跑小工具、规约验证与内部工具反馈">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ==================== 顶栏 ==================== -->
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <div class="brand">杭子钰作品集 <small>工程与 AI 协作 · PORTFOLIO</small></div>
+      <div class="topbar__right">
+        <a href="index.html" class="active">← 返回首页</a>
+        <a href="mailto:3381409537@qq.com">3381409537@qq.com</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 方向标题 ==================== -->
+  <section class="page-head">
+    <div class="wrap page-head__row">
+      <div>
+        <p class="eyebrow">方向 01</p>
+        <h1>工程与 AI 协作</h1>
+        <p>一次 AI 协作评审、三个能跑的小工具、一份啃文档笔记，加上实验室里的工具反馈与进度记录。</p>
+      </div>
+      <span class="page-head__count">3 组记录</span>
+    </div>
+  </section>
+
+  <nav class="page-nav">
+    <div class="wrap page-nav__row">
+      <div class="page-nav__links">
+        <a href="engineering.html" class="current">工程与 AI 协作</a>
+        <a href="llm.html">算法与模型</a>
+        <a href="dev.html">系统与开发</a>
+        <a href="papers.html">研究与论文</a>
+      </div>
+      <a class="page-nav__back" href="index.html">← 返回首页</a>
+    </div>
+  </nav>
+
+  <!-- ==================== 内容 ==================== -->
+  <main class="wrap proj-list">
+
+      <!-- ============ 01：AI 协作与代码评审 ============ -->
+      <article class="proj evidence-block" id="vibe">
+        <div class="proj__grid">
+          <div>
+            <div class="proj__top"><span class="proj__num">01</span><span class="proj__meta">AI 协作 · 代码评审</span></div>
+            <h3 class="proj__title">一次 AI 协作与代码评审</h3>
+            <div class="tags">
+              <span class="tag">Prompt 链</span>
+              <span class="tag">Code Review</span>
+              <span class="tag">测试兜底</span>
+              <span class="tag">Vibe Coding</span>
+            </div>
+
+            <div class="block">
+              <h4>任务怎么拆</h4>
+              <p>以「写一个规约清单检查器」为例，拆成五步，每步只要一个能验收的产物：</p>
+              <ol class="steps">
+                <li><b>先要边界，不要代码：</b>让 AI 列出输入、输出与四类错误，先拿到可评审的接口约定。</li>
+                <li><b>先写规约再写实现：</b>把前置条件、后置条件、不变式写成 INV / TEST 清单。</li>
+                <li><b>限定生成范围：</b>只写 <code>CheckSpec</code> 纯函数，不碰文件 IO 和 main。</li>
+                <li><b>先交边界用例：</b>注释行、重复 ID、大小写、伪规约行、CRLF。</li>
+                <li><b>跑测试再逐行看 diff：</b>没被用例覆盖的分支一律驳回重写。</li>
+              </ol>
+            </div>
+
+            <div class="block">
+              <h4>被驳回的那段 diff</h4>
+              <p>初版用 <code>strings.Contains(line, "INV")</code> 收集规约，简单样例能过，但会把注释算成规约、不查 ID 唯一性、静默忽略格式不对的行。改写后：</p>
+              <pre class="code">- if strings.Contains(line, "INV") {
+-     invIDs = append(invIDs, line)          // 注释行、伪规约行都会被算进来
+- }
++ if line == "" || strings.HasPrefix(line, "#") {
++     continue                               // 注释/空行不参与
++ }
++ if m := invRe.FindStringSubmatch(line); m != nil {
++     id := strings.ToUpper(m[1])
++     if invIDs[id] { issues = append(issues, Issue{"duplicate-inv", lineNo, id}) }
++     invIDs[id] = true
++     continue
++ }
++ if strings.Contains(line, "INV-") || strings.Contains(line, "TEST-") {
++     issues = append(issues, Issue{"malformed", lineNo, line})   // 兜住 AI 幻觉
++ }</pre>
+            </div>
+
+            <div class="block">
+              <h4>兜底用例</h4>
+              <ul>
+                <li>注释里的 INV 不算规约；ID 归一大小写后仍需唯一。</li>
+                <li>伪规约行要标成格式问题，不能一本正经地编格式。</li>
+                <li>缺测试引用时能定位到行号，输出要能直接照着改。</li>
+              </ul>
+            </div>
+
+            <div class="actions">
+              <a class="btn btn--solid" href="tools/index.html">打开小工具 <span class="arrow">→</span></a>
+              <a class="btn btn--ghost" href="tools/README.md">上手笔记与完整 diff <span class="arrow">→</span></a>
+            </div>
+          </div>
+
+          </div>
+      </article>
+
+      <!-- ============ 02：小工具与验证上手 ============ -->
+      <article class="proj evidence-block" id="tools">
+        <div class="proj__grid">
+          <div>
+            <div class="proj__top"><span class="proj__num">02</span><span class="proj__meta">小工具 · 验证上手</span></div>
+            <h3 class="proj__title">三个最小工具，和啃文档跑通的最小 spec</h3>
+            <div class="tags">
+              <span class="tag">Go</span>
+              <span class="tag">Rust</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">node:test</span>
+              <span class="tag">零第三方依赖</span>
+            </div>
+
+            <div class="block">
+              <h4>三个实现</h4>
+              <ul>
+                <li><b>Go · speclint：</b><code>CheckSpec</code> 纯函数加 CLI，检出缺测试、重复 ID、格式错误四类问题并给行号；<code>main_test.go</code> 是表驱动测试。</li>
+                <li><b>Rust · contract_demo：</b><code>clamp_ratio</code> 写清前置、后置与单调性，固定种子生成 2000 组输入做 property 检验。</li>
+                <li><b>Web / TS：</b><code>check.mjs</code> 可命令行跑，<code>check.test.mjs</code> 覆盖 6 组边界，<code>panel.html</code> 双击即可在线试跑。</li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h4>读文档到跑通</h4>
+              <p>从 Verus 的 <code>requires / ensures</code> 和 Rust 测试章节入手，先用零依赖契约测试复现同一套思路，<code>cargo test</code> 就是最小闭环；结论、踩坑和下一步写在 <a class="lnk" href="tools/README.md">上手笔记</a> 里。浮点比较用区间、伪随机固定种子、非法输入显式返回 <code>Err</code>，都是跑的时候踩出来的。</p>
+              <pre class="code">$ node --test check.test.mjs
+# tests 6    # pass 6    # fail 0
+
+$ node check.mjs ../go/speclint/spec.bad.md
+malformed      line 9: AI 生成了一行 INV-003 但没写成规约格式
+missing-test   line 7: 002
+（退出码 1）</pre>
+            </div>
+
+            <div class="actions">
+              <a class="btn btn--solid" href="tools/index.html">工具说明页 <span class="arrow">→</span></a>
+              <a class="btn btn--ghost" href="tools/web/panel.html">在线试跑 <span class="arrow">→</span></a>
+              <a class="btn btn--ghost" href="tools/README.md">上手笔记 <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ 03：内部工具反馈与进度 ============ -->
+      <article class="proj evidence-block" id="feedback">
+        <div class="proj__grid">
+          <div>
+            <div class="proj__top"><span class="proj__num">03</span><span class="proj__meta">内部工具 · 进度</span></div>
+            <h3 class="proj__title">实验室工具：哪里卡、改了什么、怎么同步进度</h3>
+            <div class="tags">
+              <span class="tag">RTX 3080 工作站</span>
+              <span class="tag">AutoDL</span>
+              <span class="tag">昇腾 CANN</span>
+              <span class="tag">使用反馈</span>
+              <span class="tag">排班与规范</span>
+            </div>
+
+            <div class="block">
+              <h4>卡在哪</h4>
+              <p>日常在 RTX 3080 本地工作站、AutoDL 云实例和昇腾 NPU / CANN 之间切换，自己也提交训练任务，卡住的地方很具体：</p>
+              <ul>
+                <li>驱动与框架版本组合要反复试错；多人共用时目录权限不清，误删数据集、误改环境；没有 SSH 远程提交只能排队用本机。</li>
+                <li>AutoDL 实例选型、数据盘挂载、结果回传步骤零散，本地与云端环境不一致直接影响结果复现。</li>
+                <li>训练中断、CUDA OOM、僵尸进程占显存缺统一处置口径；昇腾固件与 CANN 环境变量配置门槛高。</li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h4>改了什么</h4>
+              <ul>
+                <li>固化软硬件版本对照表与标准安装流程，重装后能快速恢复训练环境；用 Linux 用户组做权限隔离，加 APT 国内源、systemd 自启、SSH 远程访问。</li>
+                <li>输出部署文档、实验室使用规范、故障处置清单与国产算力部署笔记，交给团队复用。</li>
+                <li>对齐本地与云端目录、脚本入参和依赖版本，修掉版本差异带来的复现失败。</li>
+              </ul>
+            </div>
+
+            <div class="block">
+              <h4>反馈与进度</h4>
+              <p>定期收实验室同学的算力使用反馈，据此迭代部署流程。另外负责 GPU 工作站排班与显存协调；统一数据集、权重与结果目录，用 Git 对齐多机器配置，按节点同步进度和阻塞点。任务清单、排班与周报以文档形式留在组内共享目录，按周归档。</p>
+              <p style="margin-top:14px">完整记录见 <a class="lnk" href="ops.html">内部工具使用反馈</a>。</p>
+            </div>
+
+            <div class="actions">
+              <a class="btn btn--solid" href="ops.html">完整记录 <span class="arrow">→</span></a>
+              <a class="btn btn--ghost" href="index.html">返回首页 <span class="arrow">→</span></a>
+            </div>
+          </div>
+
+          </div>
+      </article>
+
+  </main>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <span><strong>杭子钰作品集</strong> &nbsp;·&nbsp; 成都东软学院 网络工程（本科）</span>
+      <span>邮箱 <a href="mailto:3381409537@qq.com">3381409537@qq.com</a> &nbsp;·&nbsp; 电话 19983232108</span>
+      <span><a href="https://github.com/crisplwx/portfolio">GitHub</a> &nbsp;·&nbsp; <a href="杭子钰-简历-形式化验证.pdf">简历 PDF</a> &nbsp;·&nbsp; © 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

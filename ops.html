@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>内部工具反馈 · 杭子钰作品集</title>
+  <meta name="description" content="杭子钰作品集 · 内部工具反馈">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ==================== 顶栏 ==================== -->
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <div class="brand">杭子钰作品集 <small>内部工具反馈 · PORTFOLIO</small></div>
+      <div class="topbar__right">
+        <a href="index.html" class="active">← 返回首页</a>
+        <a href="mailto:3381409537@qq.com">3381409537@qq.com</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 方向标题 ==================== -->
+  <section class="page-head">
+    <div class="wrap page-head__row">
+      <div>
+        <p class="eyebrow">内部工具反馈</p>
+        <h1>内部工具使用反馈</h1>
+        <p>GPU 工作站、AutoDL 与昇腾 NPU 这套环境里，哪些流程卡、提了哪些改进、哪些被团队复用。</p>
+      </div>
+      <span class="page-head__count">2 个项目</span>
+    </div>
+  </section>
+
+  <nav class="page-nav">
+    <div class="wrap page-nav__row">
+      <div class="page-nav__links">
+        <a href="engineering.html">工程与 AI 协作</a>
+        <a href="llm.html">算法与模型</a>
+        <a href="dev.html">系统与开发</a>
+        <a href="papers.html">研究与论文</a>
+      </div>
+      <a class="page-nav__back" href="index.html">← 返回首页</a>
+    </div>
+  </nav>
+
+  <!-- ==================== 内容 ==================== -->
+  <main class="wrap proj-list">
+      <!-- ==================== 项目 01 ==================== -->
+      <article class="proj">
+        <div class="proj__grid">
+          <div>
+            <div class="proj__top"><span class="proj__num">01</span><span class="proj__meta">2026.09 - 至今 · 内部工具重度用户 / 体验反馈</span></div>
+            <h3 class="proj__title">AI 算力内部工具：使用体验反馈与部署流程改进</h3>
+            <div class="tags">
+            <span class="tag">RTX 3080</span>
+            <span class="tag">AutoDL</span>
+            <span class="tag">昇腾 CANN</span>
+            <span class="tag">Ascend C</span>
+            <span class="tag">Ubuntu</span>
+            <span class="tag">使用反馈</span>
+            </div>
+            <div class="block">
+              <h4>使用场景</h4>
+              <p>日常在 RTX 3080 本地工作站、AutoDL 云 GPU 实例与昇腾 NPU / CANN 工具链之间切换，自己也提交训练任务，所以很清楚从拿到机器到跑出结果中间哪些步骤最耽误人。</p>
+            </div>
+            <div class="block">
+              <h4>卡在哪</h4>
+              <ul>
+              <li>裸机交付后驱动版本冲突、内核头文件缺失，CUDA / cuDNN 与 PyTorch 的版本组合需要反复试错。</li>
+              <li>多人共用工作站时目录权限不清，存在误删数据集、误改环境的风险；没有远程提交入口，只能排队用本机。</li>
+              <li>APT 默认源安装慢；常驻训练任务缺少开机自启，重启后要人工重新拉起。</li>
+              <li>AutoDL 实例选型、数据盘挂载与结果回传步骤零散，本地与云端环境不一致直接带来结果偏差。</li>
+              <li>训练中断、CUDA OOM、数据加载阻塞、僵尸进程占用显存等高频问题缺少统一处置口径。</li>
+              <li>昇腾固件与 CANN 环境变量、设备访问权限配置门槛高，VoxelMorph 项目曾因版本差异复现失败。</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>改了什么</h4>
+              <ul>
+              <li>固化软硬件版本对照表与标准化安装流程，让系统重装后能快速恢复完整训练环境。</li>
+              <li>输出部署操作文档、实验室使用规范、故障处置清单与国产算力环境部署笔记，把个人经验变成团队可复用的入口。</li>
+              <li>用 Linux 用户组做多用户账号与读写权限隔离，配置 APT 国内源、systemd 开机自启与 SSH 远程访问；加上磁盘空间预警、过期大文件清理与数据集备份。</li>
+              <li>对齐本地与云端训练环境，统一数据集目录与脚本入参，修复版本差异带来的复现失败；用 dmesg、系统日志结合 nvidia-smi 巡检，清理僵尸进程释放 GPU 资源。</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>复用情况</h4>
+              <p>定期收集实验室同学的算力使用反馈，据此迭代优化环境部署流程；上述版本对照表、部署文档与使用规范已在多人共用场景中作为团队入口复用，故障处置清单也用于新同学上手。过程记录见 <a class="lnk" href="engineering.html#feedback">工程与 AI 协作</a>。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 项目 02 ==================== -->
+      <article class="proj">
+        <div class="proj__grid">
+          <div>
+            <div class="proj__top"><span class="proj__num">02</span><span class="proj__meta">课程实训 · 模拟器与真机 / 操作反馈</span></div>
+            <h3 class="proj__title">网络与通信实训工具：操作反馈与排障清单</h3>
+            <div class="tags">
+            <span class="tag">OSPF</span>
+            <span class="tag">NAT</span>
+            <span class="tag">ACL</span>
+            <span class="tag">分层排障</span>
+            </div>
+            <div class="block">
+              <h4>哪里容易卡住</h4>
+              <p>在模拟器与真机上完成 OSPF 动态路由、NAT 地址转换与 ACL 访问控制策略配置，并验证跨网段互通与策略有效性。实操中最容易卡住的往往不是配置命令本身，而是异常出现后不知道从哪一层查起：网络不通、丢包、地址转换异常混在一起，缺少可复用的排查顺序；重复的配置与文件处理也占用大量时间。</p>
+            </div>
+            <div class="block">
+              <h4>留下来的东西</h4>
+              <ul>
+              <li>按「链路—接口—路由—策略」分层排障，整理成标准化故障排查步骤，降低新同学上手成本。</li>
+              <li>基于 Qt/C++ WinSock 与 Linux C 做 TCP 通信程序实验，理解连接管理、粘包处理、超时重传与非阻塞 IO；用 fork 与 shmget 共享内存完成多进程协作，形成进程资源申请、回收与隔离的操作记录。</li>
+              <li>编写 PowerShell、Shell 脚本实现批量文件处理、环境变量配置与软件静默安装，把重复任务脚本化以规避人工误操作。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+  </main>
+
+
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <span><strong>杭子钰作品集</strong> &nbsp;·&nbsp; 成都东软学院 网络工程（本科）</span>
+      <span>邮箱 <a href="mailto:3381409537@qq.com">3381409537@qq.com</a> &nbsp;·&nbsp; 电话 19983232108</span>
+      <span><a href="https://github.com/crisplwx/portfolio">GitHub</a> &nbsp;·&nbsp; <a href="杭子钰-简历-形式化验证.pdf">简历 PDF</a> &nbsp;·&nbsp; © 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

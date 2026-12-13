@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>算法与模型 · 杭子钰作品集</title>
+  <meta name="description" content="杭子钰作品集 · 算法与模型">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ==================== 顶栏 ==================== -->
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <div class="brand">杭子钰作品集 <small>算法与模型 · PORTFOLIO</small></div>
+      <div class="topbar__right">
+        <a href="index.html" class="active">← 返回首页</a>
+        <a href="mailto:3381409537@qq.com">3381409537@qq.com</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 方向标题 ==================== -->
+  <section class="page-head">
+    <div class="wrap page-head__row">
+      <div>
+        <p class="eyebrow">方向 02</p>
+        <h1>算法与模型</h1>
+        <p>多任务视觉认知、跨模态配准与统计建模，附消融对照与可靠性验证。</p>
+      </div>
+      <span class="page-head__count">3 个项目</span>
+    </div>
+  </section>
+
+  <nav class="page-nav">
+    <div class="wrap page-nav__row">
+      <div class="page-nav__links">
+        <a href="engineering.html">工程与 AI 协作</a>
+        <a href="llm.html" class="current">算法与模型</a>
+        <a href="dev.html">系统与开发</a>
+        <a href="papers.html">研究与论文</a>
+      </div>
+      <a class="page-nav__back" href="index.html">← 返回首页</a>
+    </div>
+  </nav>
+
+  <!-- ==================== 内容 ==================== -->
+  <main class="wrap proj-list">
+      <!-- ==================== 项目 01 ==================== -->
+      <article class="proj">
+        <div class="proj__grid">
+          <div>
+            <div class="proj__top"><span class="proj__num">01</span><span class="proj__meta">2025.07 - 至今 · 算法开发</span></div>
+            <h3 class="proj__title">基于 EfficientNet-B3 的舌诊多任务分类研究</h3>
+            <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">EfficientNet-B3</span>
+            <span class="tag">CUDA / cuDNN</span>
+            <span class="tag">Conda</span>
+            </div>
+            <div class="block">
+              <h4>核心工作</h4>
+              <p>以 EfficientNet-B3 作为共享特征提取骨干，设计任务专属多分支头，并行完成舌色、苔色、苔厚、特殊舌象 4 项分类，引入任务权重自适应策略缓解多任务梯度冲突；构建类别加权的多任务联合损失以缓解样本不均衡，采用预热学习率 + 余弦退火衰减，配合随机裁剪、色彩扰动等数据增强完成训练调优；基于 CUDA/cuDNN 与 Conda 锁定依赖版本、固定随机种子，统一数据集与实验目录规范，通过 nvidia-smi 巡检显存并清理僵尸进程，保障多组消融实验稳定复现。</p>
+            </div>
+            <div class="block">
+              <h4>技术亮点</h4>
+              <ul>
+              <li>类别权重 + 学习率策略 + 数据增强组合有效抑制过拟合，模型平均 F1 达 91.3%；多组消融实验验证共享骨干 + 任务专属分支方案的有效性。</li>
+              <li>相比单任务独立模型，参数量仅增加 11.6% 的前提下 4 项任务平均识别准确率提升 8.2%、推理耗时降低 24%。</li>
+              <li>研发中辅以大模型做实验配置与代码补全，形成可复用的训练与实验配置流程。</li>
+              </ul>
+            </div>
+          <p class="note">项目为离线训练模型，页面仅展示网络架构与实验结论。</p>
+          </div>
+          <div class="media">
+          <figure>
+            <div class="shot shot--wide">
+              <img src="images/大模型-项目1-模型架构图.png" alt="共享骨干与任务专属分支的多任务网络架构">
+            </div>
+            <figcaption>图 01 · 共享骨干 + 任务专属分支的整体架构</figcaption>
+          </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 项目 02 ==================== -->
+      <article class="proj">
+        <div class="proj__grid">
+          <div>
+            <div class="proj__top"><span class="proj__num">02</span><span class="proj__meta">竞赛研究 · 跨模态配准</span></div>
+            <h3 class="proj__title">跨模态医学影像配准 CT-MR 研究</h3>
+            <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">VoxelMorph</span>
+            <span class="tag">NIfTI</span>
+            </div>
+            <div class="block">
+              <h4>核心工作</h4>
+              <p>处理医学影像数据集，完成数据预处理与 NIfTI 格式转换；搭建 VoxelMorph 配准模型，执行训练、调参与实验复现，对比不同配置下的配准效果；为项目搭建可复现实验环境，统一数据集目录与脚本入参，修复版本差异带来的复现失败。</p>
+            </div>
+            <div class="block">
+              <h4>技术亮点</h4>
+              <ul>
+              <li>实现 CT 与 MR 影像空间对齐，面向医学辅助分析场景。</li>
+              <li>完成多组对比实验验证模型效果，实验过程可复现、结果可回溯。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="media">
+          <figure>
+            <div class="shot ">
+              <img src="images/大模型-项目2-影像变化.png" alt="CT 与 MR 配准前后的影像与形变场">
+            </div>
+            <figcaption>图 01 · 配准前后影像与形变场可视化</figcaption>
+          </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 项目 03 ==================== -->
+      <article class="proj">
+        <div class="proj__grid">
+          <div>
+            <div class="proj__top"><span class="proj__num">03</span><span class="proj__meta">2026.05 - 至今 · 建模与实证研究</span></div>
+            <h3 class="proj__title">基于 P-spline 生长拐点与贝叶斯风险量化的 NIPT 个体化检测时点优化模型</h3>
+            <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">统计建模</span>
+            <span class="tag">P-spline</span>
+            <span class="tag">贝叶斯分析</span>
+            <span class="tag">ComBat</span>
+            <span class="tag">Bootstrap</span>
+            </div>
+            <div class="block">
+              <h4>核心工作</h4>
+              <p>构建「数据质控 - 轨迹建模 - 风险决策」三阶段一体化模型，采用 ComBat 经验贝叶斯算法完成多中心数据批次校正；对比 LMM 线性混合模型与 P-spline 惩罚样条，捕捉胎儿游离 DNA 浓度生长动力学拐点，设计 Q1 多维度测序质量分层体系与代价敏感双阈值判定机制；统一数据集、模型权重与结果存储目录，配合 Git 管理脚本与环境配置文件，实现多机器配置对齐、训练日志归档与结果可回溯。</p>
+            </div>
+            <div class="block">
+              <h4>技术亮点</h4>
+              <ul>
+              <li>通过 Bland-Altman 一致性分析、阈值敏感性消融与 Bootstrap 重采样验证模型可靠性，相较传统方法显著降低高 BMI 群体检测漏诊风险。</li>
+              <li>入选 2025–2026 全国大学生数学建模赛题后续研究国家级立项（学会级科研资助，全国年度仅 2–5 项）。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="media">
+          <figure>
+            <div class="shot ">
+              <img src="images/大模型-项目3-拐点变化图.png" alt="P-spline 拟合曲线与胎儿游离 DNA 浓度生长拐点">
+            </div>
+            <figcaption>图 01 · 非线性拟合曲线与拐点挖掘结果</figcaption>
+          </figure>
+          <figure>
+            <div class="shot ">
+              <img src="images/大模型-项目3-架构图.png" alt="数据质控、轨迹建模、风险决策三阶段建模框架">
+            </div>
+            <figcaption>图 02 · 数据质控 → 轨迹建模 → 风险决策</figcaption>
+          </figure>
+          </div>
+        </div>
+      </article>
+  </main>
+
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <span><strong>杭子钰作品集</strong> &nbsp;·&nbsp; 成都东软学院 网络工程（本科）</span>
+      <span>邮箱 <a href="mailto:3381409537@qq.com">3381409537@qq.com</a> &nbsp;·&nbsp; 电话 19983232108</span>
+      <span><a href="https://github.com/crisplwx/portfolio">GitHub</a> &nbsp;·&nbsp; <a href="杭子钰-简历-形式化验证.pdf">简历 PDF</a> &nbsp;·&nbsp; © 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

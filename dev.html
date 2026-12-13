@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统与开发 · 杭子钰作品集</title>
+  <meta name="description" content="杭子钰作品集 · 系统与开发">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ==================== 顶栏 ==================== -->
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <div class="brand">杭子钰作品集 <small>系统与开发 · PORTFOLIO</small></div>
+      <div class="topbar__right">
+        <a href="index.html" class="active">← 返回首页</a>
+        <a href="mailto:3381409537@qq.com">3381409537@qq.com</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 方向标题 ==================== -->
+  <section class="page-head">
+    <div class="wrap page-head__row">
+      <div>
+        <p class="eyebrow">方向 03</p>
+        <h1>系统与开发</h1>
+        <p>Android 端侧应用、套接字通信程序与自动化脚本。</p>
+      </div>
+      <span class="page-head__count">2 个项目</span>
+    </div>
+  </section>
+
+  <nav class="page-nav">
+    <div class="wrap page-nav__row">
+      <div class="page-nav__links">
+        <a href="engineering.html">工程与 AI 协作</a>
+        <a href="llm.html">算法与模型</a>
+        <a href="dev.html" class="current">系统与开发</a>
+        <a href="papers.html">研究与论文</a>
+      </div>
+      <a class="page-nav__back" href="index.html">← 返回首页</a>
+    </div>
+  </nav>
+
+  <!-- ==================== 内容 ==================== -->
+  <main class="wrap proj-list">
+      <!-- ==================== 项目 01 ==================== -->
+      <article class="proj">
+        <div class="proj__grid">
+          <div>
+            <div class="proj__top"><span class="proj__num">01</span><span class="proj__meta">2026.07 - 2026.09 · 算法落地与移动端开发</span></div>
+            <h3 class="proj__title">基于 Android 与 MLKit 的智能面部痤疮检测系统开发</h3>
+            <div class="tags">
+            <span class="tag">Android</span>
+            <span class="tag">MLKit</span>
+            <span class="tag">OkHttp</span>
+            <span class="tag">多线程调度</span>
+            <span class="tag">JSON</span>
+            </div>
+            <div class="block">
+              <h4>核心工作</h4>
+              <p>以 MLKit 人脸模型作为特征校验骨干，搭建移动端图像采集 + 后端深度学习推理架构，打通人脸校验、图片预处理与痤疮智能分析全流程；实现图片压缩、角度矫正与尺寸归一化，完善相机 / 相册权限管理与多线程调度；基于 OkHttp 完成图片 POST 上传与 JSON 结构化解析，并编写 Shell / PowerShell 脚本批量处理样本与环境变量配置。</p>
+            </div>
+            <div class="block">
+              <h4>技术亮点</h4>
+              <ul>
+              <li>分离 UI 更新与耗时任务，解决大图上传超时、内存溢出、页面闪退与界面卡顿等稳定性问题。</li>
+              <li>打通从图像采集到推理结果回传的完整检测业务链路，适合端侧场景落地。</li>
+              <li>配合异常分支验证缩短前后端联调周期。</li>
+              </ul>
+            </div>
+          </div>
+          <!-- 三张 App 竖版截图并排，按原比例展示 -->
+          <div class="media">
+          <div class="media-three">
+          <figure>
+            <div class="shot shot--phone">
+              <img src="images/开发-项目1-图像采集.jpg" alt="检测入口与图像采集">
+            </div>
+            <figcaption>图 01 · 检测入口与图像采集</figcaption>
+          </figure>
+          <figure>
+            <div class="shot shot--phone">
+              <img src="images/开发-项目1-护理建议.jpg" alt="护理建议页">
+            </div>
+            <figcaption>图 02 · 护理建议与展示</figcaption>
+          </figure>
+          <figure>
+            <div class="shot shot--phone">
+              <img src="images/开发-项目1-检测结果.jpg" alt="痤疮检测结果页">
+            </div>
+            <figcaption>图 03 · 痤疮检测结果返回</figcaption>
+          </figure>
+          </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 项目 02 ==================== -->
+      <article class="proj">
+        <div class="proj__grid">
+          <div>
+            <div class="proj__top"><span class="proj__num">02</span><span class="proj__meta">课程实训 · 架构 / 并发模型 / 踩坑 / 测试</span></div>
+            <h3 class="proj__title">网络与服务器通信程序开发</h3>
+            <div class="tags">
+            <span class="tag">Qt / C++</span>
+            <span class="tag">WinSock</span>
+            <span class="tag">Linux C</span>
+            <span class="tag">TCP/IP</span>
+            <span class="tag">非阻塞 IO</span>
+            <span class="tag">fork / shmget</span>
+            <span class="tag">测试与排障</span>
+            </div>
+            <div class="block">
+              <h4>架构</h4>
+              <p>典型的 C/S 两段式结构：Qt/C++ WinSock 负责客户端连接与界面交互，Linux C 负责服务端监听与收发，底层走 TCP/IP。链路上显式处理三件事——连接管理（建连、断连与状态维护）、消息边界约定（解决粘包与半包）、超时重传；网络侧按「链路—接口—路由—策略」分层，配合 OSPF 动态路由、NAT 地址转换与 ACL 访问控制策略验证跨网段互通。原始套接字实验用于对照观察协议栈行为。</p>
+            </div>
+            <div class="block">
+              <h4>并发模型</h4>
+              <p>对比两种协作方式：非阻塞 IO 在单进程内以事件循环处理多连接，避免为每个连接阻塞等待；另一侧用 fork 派生多进程、shmget 共享内存交换数据，实践进程资源申请、回收与隔离。两种模型在状态同步和异常传播上的差别很明显。</p>
+            </div>
+            <div class="block">
+              <h4>踩坑</h4>
+              <ul>
+              <li>粘包与半包：非阻塞读可能只读到半条消息，必须先按边界约定缓冲再解析，不能假设一次 recv 就是一条完整请求。</li>
+              <li>非阻塞空读与超时重传：读不到数据时要区分「暂时无数据」与「连接已断」，否则重传逻辑会放大成重复包。</li>
+              <li>多进程共享：fork 后父子进程持有的描述符与共享内存段需要明确谁释放，共享数据读写要有同步约定，否则出现脏读与资源残留。</li>
+              <li>分层定位：网络不通、丢包、地址转换异常表现相似，按链路、接口、路由、策略逐层排除才不会盲目改配置。</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>测试</h4>
+              <ul>
+              <li>连通性验证：跨网段互通、OSPF / NAT / ACL 策略是否按预期生效。</li>
+              <li>异常分支：刻意构造网络不通、丢包、地址转换异常，验证分层排障步骤与超时重传行为。</li>
+              <li>多进程协作实验：fork 与 shmget 共享内存的读写一致性、进程退出后的资源回收。</li>
+              <li>脚本化复现：PowerShell / Shell 批量处理文件、环境变量与静默安装，把重复验证步骤固化下来。</li>
+              </ul>
+            </div>
+          </div>
+          </div>
+      </article>
+  </main>
+
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <span><strong>杭子钰作品集</strong> &nbsp;·&nbsp; 成都东软学院 网络工程（本科）</span>
+      <span>邮箱 <a href="mailto:3381409537@qq.com">3381409537@qq.com</a> &nbsp;·&nbsp; 电话 19983232108</span>
+      <span><a href="https://github.com/crisplwx/portfolio">GitHub</a> &nbsp;·&nbsp; <a href="杭子钰-简历-形式化验证.pdf">简历 PDF</a> &nbsp;·&nbsp; © 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>
