@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>可跑小工具 · 杭子钰作品集</title>
+  <meta name="description" content="杭子钰作品集 · 可跑小工具">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <div class="brand">杭子钰作品集 <small>小工具 · PORTFOLIO</small></div>
+      <div class="topbar__right">
+        <a href="../engineering.html">← 返回工程方向</a>
+        <a href="../index.html">首页</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap page-head__row">
+      <div>
+        <p class="eyebrow">小工具</p>
+        <h1>可跑小工具</h1>
+        <p>同一套规约清单检查逻辑，Go、Rust、Web 各一份最小实现。零第三方依赖，源码和测试都能点开。</p>
+      </div>
+      <span class="page-head__count">源码 / 测试 / 笔记</span>
+    </div>
+  </section>
+
+  <main class="wrap proj-list">
+
+    <!-- 工具 01 -->
+    <article class="proj">
+      <div class="proj__grid">
+        <div>
+          <div class="proj__top"><span class="proj__num">01</span><span class="proj__meta">GO · 规约清单检查</span></div>
+          <h3 class="proj__title">speclint</h3>
+          <div class="tags">
+            <span class="tag">Go</span>
+            <span class="tag">regexp</span>
+            <span class="tag">表驱动测试</span>
+            <span class="tag">CLI</span>
+          </div>
+          <div class="block">
+            <h4>做什么</h4>
+            <p>把英文文档 / spec 里写下的不变式变成可执行检查：每条 <code>INV-&lt;id&gt;</code> 必须有同 ID 的 <code>TEST-&lt;id&gt;</code>，同时检出重复 ID 与格式不对的伪规约行，输出行号并以退出码表示是否通过。</p>
+          </div>
+          <div class="block">
+            <h4>怎么跑</h4>
+            <pre class="code">cd go/speclint
+go test ./...
+go run . spec.example.md
+go run . spec.bad.md</pre>
+          </div>
+          <div class="actions">
+            <a class="btn btn--solid" href="go/speclint/main.go">main.go <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="go/speclint/main_test.go">main_test.go <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="go/speclint/spec.bad.md">故意留错的清单 <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div>
+          <div class="block" style="margin-top:0">
+            <h4>核心逻辑片段</h4>
+            <pre class="code">if line == "" || strings.HasPrefix(line, "#") {
+    continue // 注释行不参与，避免文档示例被误判
+}
+if m := invRe.FindStringSubmatch(line); m != nil {
+    id := strings.ToUpper(m[1])
+    if invIDs[id] {
+        issues = append(issues, Issue{"duplicate-inv", lineNo, id})
+    }
+    invIDs[id] = true
+    continue
+}
+if strings.Contains(line, "INV-") || strings.Contains(line, "TEST-") {
+    issues = append(issues, Issue{"malformed", lineNo, line})
+}</pre>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 工具 02 -->
+    <article class="proj">
+      <div class="proj__grid">
+        <div>
+          <div class="proj__top"><span class="proj__num">02</span><span class="proj__meta">RUST · 契约 / property 测试起步</span></div>
+          <h3 class="proj__title">contract_demo</h3>
+          <div class="tags">
+            <span class="tag">Rust</span>
+            <span class="tag">契约测试</span>
+            <span class="tag">property-based</span>
+            <span class="tag">零依赖</span>
+          </div>
+          <div class="block">
+            <h4>做什么</h4>
+            <p>把形式化验证里「前置条件 / 后置条件 / 不变式」的思路用标准库落地：<code>clamp_ratio</code> 显式返回 <code>Err</code> 拒绝非法输入，测试用固定种子的伪随机生成 2000 组输入，检验结果区间与单调性。是读完英文规约文档后的最小闭环，下一步接 Verus 的 <code>requires / ensures</code>。</p>
+          </div>
+          <div class="block">
+            <h4>怎么跑</h4>
+            <pre class="code">cd rust/contract_demo
+cargo test</pre>
+          </div>
+          <div class="actions">
+            <a class="btn btn--solid" href="rust/contract_demo/src/lib.rs">src/lib.rs <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="rust/contract_demo/Cargo.toml">Cargo.toml <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="README.md">上手笔记 <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div>
+          <div class="block" style="margin-top:0">
+            <h4>三条被检验的性质</h4>
+            <pre class="code">// 后置条件：结果落在 [0, 1]
+assert!((0.0..=1.0).contains(&amp;r));
+// 不变式：分母固定时，对分子单调不减
+assert!(r &lt;= r2);
+// 边界：n &gt;= d 时必为 1
+if n &gt;= d { assert_eq!(r, 1.0); }</pre>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 工具 03 -->
+    <article class="proj">
+      <div class="proj__grid">
+        <div>
+          <div class="proj__top"><span class="proj__num">03</span><span class="proj__meta">WEB / TS · 可交互面板</span></div>
+          <h3 class="proj__title">check.mjs / check.ts / panel.html</h3>
+          <div class="tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">ES Module</span>
+            <span class="tag">node:test</span>
+            <span class="tag">浏览器直接打开</span>
+          </div>
+          <div class="block">
+            <h4>做什么</h4>
+            <p>同一检查逻辑的 Web 版本：<code>check.mjs</code> 可命令行运行，<code>check.test.mjs</code> 用 Node 内置 test runner 覆盖 6 组边界用例，<code>check.ts</code> 用 <code>Issue</code> 类型把返回结构约束成可 Review 的形状；<code>panel.html</code> 双击即可粘贴规约清单在线试跑。</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn--solid" href="web/panel.html">打开面板 <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="web/check.test.mjs">check.test.mjs <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="web/check.ts">check.ts <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="web/check.mjs">check.mjs <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div>
+          <div class="block" style="margin-top:0">
+            <h4>本机实跑结果</h4>
+            <pre class="code">$ node --test check.test.mjs
+# tests 6
+# pass 6
+# fail 0
+
+$ node check.mjs ../go/speclint/spec.example.md
+OK: 所有规约均有对应测试引用
+
+$ node check.mjs ../go/speclint/spec.bad.md
+malformed      line 9: AI 生成了一行 INV-003 但没写成规约格式
+missing-test   line 7: 002
+（退出码 1）</pre>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj__grid">
+        <div>
+          <div class="proj__top"><span class="proj__num">04</span><span class="proj__meta">说明与返回</span></div>
+          <h3 class="proj__title">上手笔记与 AI 协作 Review 记录</h3>
+          <div class="block">
+            <h4>包含</h4>
+            <p>目录结构、运行命令、踩坑清单，以及一次 AI 生成代码被驳回改写的 diff 与兜底用例。</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn--solid" href="README.md">阅读 README <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="../engineering.html#vibe">查看 AI 协作证据 <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="../index.html">返回首页 <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <span><strong>杭子钰作品集</strong> &nbsp;·&nbsp; 小工具</span>
+      <span><a href="../index.html">返回首页</a> &nbsp;·&nbsp; © 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+[package]
+name = "contract_demo"
+version = "0.1.0"
+edition = "2021"
+
+# 刻意不引入任何外部依赖：本机无网络也能 cargo test，
+# 用于演练「前置 / 后置条件 + 不变式」这一形式化验证的最小思路。
+[dependencies]

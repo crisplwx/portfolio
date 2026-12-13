@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>规约检查面板 · 杭子钰作品集</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <div class="brand">杭子钰作品集 <small>小工具 · PORTFOLIO</small></div>
+      <div class="topbar__right">
+        <a href="../../engineering.html">← 返回工程方向</a>
+        <a href="../../index.html">首页</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap page-head__row">
+      <div>
+        <p class="eyebrow">小工具</p>
+        <h1>规约检查面板</h1>
+        <p>把 spec 里的不变式粘贴进来，检查每条 INV 是否都有对应的 TEST 引用。逻辑与 Go / Node 版本一致，浏览器直接打开即可运行，无需安装任何依赖。</p>
+      </div>
+      <span class="page-head__count">TOOLS / WEB</span>
+    </div>
+  </section>
+
+  <main class="wrap proj-list">
+    <article class="proj">
+      <div class="proj__grid">
+        <div>
+          <div class="proj__top"><span class="proj__num">01</span><span class="proj__meta">规约清单输入</span></div>
+          <h3 class="proj__title">INV / TEST 覆盖检查</h3>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Node test runner</span>
+            <span class="tag">零依赖</span>
+          </div>
+          <div class="block">
+            <h4>规则</h4>
+            <ul>
+              <li>每条 <code>INV-&lt;id&gt;</code> 必须有同 ID 的 <code>TEST-&lt;id&gt;</code>。</li>
+              <li>ID 大小写归一后不允许重复。</li>
+              <li><code>#</code> 开头的注释行不参与检查；含关键字却格式不对的行标为格式问题。</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>测试</h4>
+            <p>同源逻辑另有 <code>check.test.mjs</code>（6 个 node:test 用例）、<code>go/speclint/main_test.go</code>（表驱动测试）与 <code>rust/contract_demo</code> 的契约 / property 测试。测试覆盖了「AI 容易写错」的注释行、重复 ID、伪规约行等边界。</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn--solid" href="check.mjs">查看 JS 源码 <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="check.test.mjs">查看测试用例 <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="check.ts">查看 TS 版本 <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="../README.md">上手笔记 <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div>
+          <div class="block" style="margin-top:0">
+            <h4>在线试跑</h4>
+            <textarea id="spec" class="panel__input" spellcheck="false"># 规约清单示例
+INV-001: 结果落在 [0, 1]
+TEST-001: TestClampRatioProperty
+INV-002: 分母必须为正
+# INV-003: 注释里的示例不应算作规约</textarea>
+            <div class="actions">
+              <button class="btn btn--solid" type="button" id="run">运行检查 <span class="arrow">→</span></button>
+            </div>
+            <div id="out" class="panel__out">点击「运行检查」查看结果。</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj__grid">
+        <div>
+          <div class="proj__top"><span class="proj__num">02</span><span class="proj__meta">源码与运行方式</span></div>
+          <h3 class="proj__title">三个语言，同一套规约</h3>
+          <div class="block">
+            <h4>命令</h4>
+            <pre class="code">cd tools/go/speclint   &amp;&amp; go test ./...
+cd tools/rust/contract_demo &amp;&amp; cargo test
+cd tools/web           &amp;&amp; node --test check.test.mjs
+cd tools/go/speclint   &amp;&amp; go run . spec.bad.md   # 故意留错的清单，退出码 1</pre>
+          </div>
+          <div class="block">
+            <h4>文件</h4>
+            <p><a class="lnk" href="../go/speclint/main.go">go/speclint/main.go</a> · <a class="lnk" href="../go/speclint/main_test.go">main_test.go</a> · <a class="lnk" href="../rust/contract_demo/src/lib.rs">rust/contract_demo/src/lib.rs</a> · <a class="lnk" href="check.test.mjs">web/check.test.mjs</a></p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <span><strong>杭子钰作品集</strong> &nbsp;·&nbsp; 小工具</span>
+      <span><a href="../../index.html">返回首页</a> &nbsp;·&nbsp; © 2026</span>
+    </div>
+  </footer>
+
+  <!-- 极简内联脚本：仅实现与 check.mjs 相同的检查逻辑，无框架、无模块加载、无网络请求 -->
+  <script>
+    function checkSpec(text) {
+      const issues = [], inv = new Map(), tests = new Set();
+      text.split(/\r?\n/).forEach((raw, i) => {
+        const line = raw.trim(), n = i + 1;
+        if (!line || line.startsWith('#')) return;
+        let m = /^INV-([A-Za-z0-9]+):\s*(.+)$/.exec(line);
+        if (m) { const id = m[1].toUpperCase(); inv.has(id) ? issues.push(['duplicate-inv', n, id]) : inv.set(id, n); return; }
+        m = /^TEST-([A-Za-z0-9]+):\s*(.+)$/.exec(line);
+        if (m) { const id = m[1].toUpperCase(); tests.has(id) ? issues.push(['duplicate-test', n, id]) : tests.add(id); return; }
+        if (line.includes('INV-') || line.includes('TEST-')) issues.push(['malformed', n, line]);
+      });
+      [...inv].sort((a, b) => a[0].localeCompare(b[0])).forEach(([id, n]) => {
+        if (!tests.has(id)) issues.push(['missing-test', n, id]);
+      });
+      return issues;
+    }
+    document.getElementById('run').addEventListener('click', function () {
+      const out = document.getElementById('out');
+      const issues = checkSpec(document.getElementById('spec').value);
+      out.textContent = issues.length === 0
+        ? 'OK：所有规约均有对应测试引用。'
+        : issues.map(function (i) { return i[0].padEnd(14) + ' line ' + i[1] + ': ' + i[2]; }).join('\n');
+    });
+  </script>
+
+</body>
+</html>
